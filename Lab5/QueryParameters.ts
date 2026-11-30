@@ -12,7 +12,7 @@ export default function QueryParameters(app) {
       case "multiply":
         result = parseInt(a) * parseInt(b);
         break;
-      case "devide":
+      case "divide":
         result = parseInt(a) / parseInt(b);
         break;
       default:
