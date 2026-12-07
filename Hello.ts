@@ -5,7 +5,7 @@ export default function Hello(app: Express) {
     res.send("Life is good!");
   };
   const sayWelcome = (req: Request, res: Response) => {
-    res.send("Welcome to Full Stack Development! a5");
+    res.send("Welcome to Full Stack Development!");
   };
   app.get("/hello", sayHello);
   app.get("/", sayWelcome);

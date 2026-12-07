@@ -2,7 +2,7 @@ import UsersDao from "./dao";
 
 
 export default function UserRoutes(app, db) {
-  const dao = UsersDao(db);
+  const dao = UsersDao();
   let currentUser = null;
 
 
