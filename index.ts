@@ -5,6 +5,7 @@ import cors from "cors";
 import db from "./Kambaz/Database";
 import UserRoutes from "./Kambaz/Users/routes";
 import CourseRoutes from "./Kambaz/Courses/routes";
+import ModuleRoutes from "./Kambaz/Modules/routes";
 import "dotenv/config";
 import session from "express-session";
 
@@ -32,6 +33,7 @@ app.use(express.json());
 
 UserRoutes(app, db);
 CourseRoutes(app, db);
+ModuleRoutes(app, db);
 
 Lab5(app);
 Hello(app);
