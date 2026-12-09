@@ -3,13 +3,14 @@ import { v4 as uuidv4 } from "uuid";
 
 type TodoInput = {
   title?: string;
-  done?: boolean;
+  description?: string;
+  completed?: boolean;
 };
 
 export default function TodosDao() {
   const findAllTodos = () => TodoModel.find().lean();
 
-  const findCompletedTodos = () => TodoModel.find({ done: true }).lean();
+  const findCompletedTodos = () => TodoModel.find({ completed: true }).lean();
 
   const findTodoById = (id: string) => TodoModel.findById(id).lean();
 
@@ -17,7 +18,8 @@ export default function TodosDao() {
     const createdTodo = await TodoModel.create({
       _id: uuidv4(),
       title: todo.title ?? "",
-      done: todo.done ?? false,
+      description: todo.description ?? "",
+      completed: todo.completed ?? false,
     });
     return createdTodo.toObject();
   };
@@ -25,7 +27,7 @@ export default function TodosDao() {
   const updateTodo = (id: string, todo: TodoInput) =>
       TodoModel.findByIdAndUpdate(
           id,
-          { $set: { title: todo.title, done: todo.done } },
+          { $set: { title: todo.title, description: todo.description, completed: todo.completed } },
           { returnDocument: "after" },
       ).lean();
 
