@@ -43,6 +43,15 @@ if (process.env.SERVER_ENV !== "development") {
 app.use(session(sessionOptions));
 app.use(express.json());
 
+app.use((req, res, next) => {
+  console.log(
+      `${new Date().toISOString()} ${req.method} ${req.originalUrl}`,
+      "query:", JSON.stringify(req.query),
+      "body:", JSON.stringify(req.body),
+  );
+  next();
+});
+
 
 UserRoutes(app, db);
 CourseRoutes(app, db);
