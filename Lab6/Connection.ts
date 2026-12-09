@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 
 export default function ConnectionRoutes(app) {
-  app.get("/lab6/connection", (req, res) => {
+  app.get("/lab6/status", (req, res) => {
     const connected = mongoose.connection.readyState === 1;
     res.json({
       mongo: connected,
