@@ -12,7 +12,7 @@ export default function TodosRoutes(app) {
   });
 
   app.get("/lab6/todos/:id", async (req, res) => {
-    res.json(await dao.findTodoById(Number(req.params.id)));
+    res.json(await dao.findTodoById(req.params.id));
   });
 
   app.post("/lab6/todos", async (req, res) => {
@@ -20,10 +20,10 @@ export default function TodosRoutes(app) {
   });
 
   app.put("/lab6/todos/:id", async (req, res) => {
-    res.json(await dao.updateTodo(Number(req.params.id), req.body));
+    res.json(await dao.updateTodo(req.params.id, req.body));
   });
 
   app.delete("/lab6/todos/:id", async (req, res) => {
-    res.json(await dao.deleteTodo(Number(req.params.id)));
+    res.json(await dao.deleteTodo(req.params.id));
   });
 }

@@ -1,4 +1,5 @@
 import TodoModel from "./model";
+import { v4 as uuidv4 } from "uuid";
 
 type TodoInput = {
   title?: string;
@@ -10,26 +11,25 @@ export default function TodosDao() {
 
   const findCompletedTodos = () => TodoModel.find({ done: true }).lean();
 
-  const findTodoById = (id: number) => TodoModel.findById(id).lean();
+  const findTodoById = (id: string) => TodoModel.findById(id).lean();
 
   const createTodo = async (todo: TodoInput) => {
-    const latestTodo = await TodoModel.findOne().sort({ _id: -1 }).select("_id").lean();
     const createdTodo = await TodoModel.create({
-      _id: (latestTodo?._id ?? 0) + 1,
+      _id: uuidv4(),
       title: todo.title ?? "",
       done: todo.done ?? false,
     });
     return createdTodo.toObject();
   };
 
-  const updateTodo = (id: number, todo: TodoInput) =>
-    TodoModel.findByIdAndUpdate(
-      id,
-      { $set: { title: todo.title, done: todo.done } },
-      { returnDocument: "after" },
-    ).lean();
+  const updateTodo = (id: string, todo: TodoInput) =>
+      TodoModel.findByIdAndUpdate(
+          id,
+          { $set: { title: todo.title, done: todo.done } },
+          { returnDocument: "after" },
+      ).lean();
 
-  const deleteTodo = (id: number) => TodoModel.findByIdAndDelete(id).lean();
+  const deleteTodo = (id: string) => TodoModel.findByIdAndDelete(id).lean();
 
   return {
     findAllTodos,
