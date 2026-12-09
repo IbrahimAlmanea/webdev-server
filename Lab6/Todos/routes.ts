@@ -4,7 +4,11 @@ export default function TodosRoutes(app) {
   const dao = TodosDao();
 
   app.get("/lab6/todos", async (req, res) => {
-    res.json(await dao.findAllTodos());
+    const { completed, done } = req.query;
+    const wantsCompleted = completed === "true" || done === "true";
+    res.json(
+        wantsCompleted ? await dao.findCompletedTodos() : await dao.findAllTodos(),
+    );
   });
 
   app.get("/lab6/todos/completed", async (req, res) => {
