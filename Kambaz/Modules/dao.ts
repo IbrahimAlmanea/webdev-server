@@ -1,39 +1,23 @@
+import model from "./model";
 import { v4 as uuidv4 } from "uuid";
 
-export default function ModulesDao(db) {
+export default function ModulesDao() {
+
   function findModulesForCourse(courseId) {
-    return db.modules.filter((module) => module.course === courseId);
+    return model.find({ course: courseId });
   }
 
-  function createModule(courseId, module) {
-    const newModule = {
-      ...module,
-      _id: uuidv4(),
-      course: courseId,
-      description: module.description ?? "",
-      lessons: module.lessons ?? [],
-    };
-    db.modules = [...db.modules, newModule];
-    return newModule;
-  }
-
-  function findModuleById(moduleId) {
-    return db.modules.find((module) => module._id === moduleId);
+  function createModule(module) {
+    const newModule = { ...module, _id: uuidv4() };
+    return model.create(newModule);
   }
 
   function updateModule(moduleId, moduleUpdates) {
-    const module = findModuleById(moduleId);
-    const { name, description, lessons } = moduleUpdates;
-    if (name !== undefined) module.name = name;
-    if (description !== undefined) module.description = description;
-    if (lessons !== undefined) module.lessons = lessons;
-    return module;
+    return model.updateOne({ _id: moduleId }, { $set: moduleUpdates });
   }
 
   function deleteModule(moduleId) {
-    const module = findModuleById(moduleId);
-    db.modules = db.modules.filter((item) => item._id !== moduleId);
-    return module;
+    return model.deleteOne({ _id: moduleId });
   }
 
   return {

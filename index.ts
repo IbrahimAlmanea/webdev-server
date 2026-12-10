@@ -55,7 +55,7 @@ app.use((req, res, next) => {
 
 UserRoutes(app);
 CourseRoutes(app,db);
-ModuleRoutes(app, db);
+ModuleRoutes(app);
 
 Lab5(app);
 Lab6(app);
