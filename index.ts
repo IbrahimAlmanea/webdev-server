@@ -53,13 +53,12 @@ app.use((req, res, next) => {
 });
 
 
-UserRoutes(app, db);
+UserRoutes(app);
 CourseRoutes(app, db);
 ModuleRoutes(app, db);
 
 Lab5(app);
 Lab6(app);
 Hello(app);
-Lab5(app);
 
 app.listen(process.env.PORT || 4000);
