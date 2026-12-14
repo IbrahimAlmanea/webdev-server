@@ -1,7 +1,7 @@
 import model from "./model";
 import { v4 as uuidv4 } from "uuid";
 
-export default function CoursesDao(db) {
+export default function CoursesDao() {
 
   function findAllCourses() {
     return model.find();
@@ -9,16 +9,6 @@ export default function CoursesDao(db) {
 
   function findCourseById(courseId) {
     return model.findById(courseId);
-  }
-
-  function findCoursesForEnrolledUser(userId) {
-    const { courses, enrollments } = db;
-    return courses.filter((course) =>
-      enrollments.some(
-        (enrollment) =>
-          enrollment.user === userId && enrollment.course === course._id,
-      ),
-    );
   }
 
   function createCourse(course) {
@@ -38,7 +28,6 @@ export default function CoursesDao(db) {
 
   return {
     findAllCourses,
-    findCoursesForEnrolledUser,
     createCourse,
     deleteCourse,
     updateCourse,
