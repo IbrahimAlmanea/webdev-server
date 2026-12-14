@@ -19,6 +19,18 @@ export default function CourseRoutes(app) {
   app.get("/api/courses/:courseId", findCourseById);
 
 
+  const createCourse = async (req, res) => {
+    const newCourse = await dao.createCourse(req.body);
+    const currentUser = req.session["currentUser"];
+    if (currentUser) {
+      await enrollmentsDao.enrollUserInCourse(
+          currentUser._id, newCourse._id);
+    }
+    res.json(newCourse);
+  };
+  app.post("/api/courses", createCourse);
+
+
   const deleteCourse = async (req, res) => {
     const { courseId } = req.params;
     await enrollmentsDao.unenrollAllUsersFromCourse(courseId);
