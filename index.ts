@@ -11,6 +11,7 @@ import "dotenv/config";
 import session from "express-session";
 import mongoose from "mongoose";
 import Lab6 from "./Lab6";
+import AssignmentsRoutes from "./Kambaz/assignments/routes";
 
 
 const CONNECTION_STRING =
@@ -56,6 +57,7 @@ app.use((req, res, next) => {
 UserRoutes(app);
 CourseRoutes(app);
 ModuleRoutes(app);
+AssignmentsRoutes(app)
 
 Lab5(app);
 Lab6(app);
