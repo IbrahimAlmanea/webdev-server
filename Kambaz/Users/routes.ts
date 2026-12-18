@@ -5,12 +5,17 @@ export default function UserRoutes(app) {
   const dao = UsersDao();
 
   const signup = async (req, res) => {
+    const { username, password, role } = req.body;
+    if (role !== "STUDENT" && role !== "FACULTY") {
+      res.status(400).json({ message: "Invalid role" });
+      return;
+    }
     const existing = await dao.findUserByUsername(req.body.username);
     if (existing) {
       res.status(400).json({ message: "Username already taken" });
       return;
     }
-    const currentUser = await dao.createUser(req.body);
+    const currentUser = await dao.createUser({ username, password, role });
     req.session["currentUser"] = currentUser;
     res.json(currentUser);
   };
@@ -82,7 +87,7 @@ export default function UserRoutes(app) {
 
   const updateUser = async (req, res) => {
     const { userId } = req.params;
-    const userUpdates = req.body;
+    const { role, ...userUpdates } = req.body;
     await dao.updateUser(userId, userUpdates);
     const currentUser = req.session["currentUser"];
     if (currentUser && currentUser._id === userId) {

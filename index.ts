@@ -12,6 +12,7 @@ import session from "express-session";
 import mongoose from "mongoose";
 import Lab6 from "./Lab6";
 import AssignmentsRoutes from "./Kambaz/assignments/routes";
+import QuizzesRoutes from "./Kambaz/quizzes/routes";
 
 
 const CONNECTION_STRING =
@@ -58,6 +59,7 @@ UserRoutes(app);
 CourseRoutes(app);
 ModuleRoutes(app);
 AssignmentsRoutes(app)
+QuizzesRoutes(app)
 
 Lab5(app);
 Lab6(app);
